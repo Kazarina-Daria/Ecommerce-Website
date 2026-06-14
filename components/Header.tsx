@@ -6,9 +6,13 @@ import  CarIcon  from "./CartIcon";
 import FavoriteButton from "./FavoriteButton";
 import Signin from "./SignIn";
 import MobileMenu from "./MobileMenu";
+import { currentUser } from "@clerk/nextjs/server";
+import { ClerkLoaded, SignInButton, UserButton } from "@clerk/nextjs";
+import * as clerk from "@clerk/nextjs";
+console.log(clerk);
 
-
-export default function Header() {
+const Header = async ()=> {
+  const user = await currentUser();
   return (
     <header className="bg-white py-5">
       <Container className="flex items-center justify-between">
@@ -21,9 +25,15 @@ export default function Header() {
           <SearchBar/>
           <CarIcon/>
           <FavoriteButton/>
-          <Signin/>
+        <ClerkLoaded>
+          <SignInButton>
+            <UserButton/>
+            </SignInButton>
+        </ClerkLoaded>
+        {!user && <Signin/>}
         </div>
       </Container>
     </header>
   )
 }
+export default Header;
