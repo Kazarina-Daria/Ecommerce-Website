@@ -1,5 +1,4 @@
-import "./globals.css";
-import { ThemeProvider } from "@/components/theme-provider";
+import "../globals.css";
 import { cn } from "@/lib/utils";
 import { Bodoni_Moda, Plus_Jakarta_Sans} from "next/font/google";
 import type {Metadata} from "next";
@@ -34,19 +33,11 @@ export default function RootLayout({
 }>) {
   return (
     <ClerkProvider>
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={cn("antialiased", bodoni.variable, jakarta.variable)}
-    >
-      <body>
         <div className="flex flex-col min-h-screen">
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
         </div>
-      </body>
-    </html>
     </ClerkProvider>
   )
 }

@@ -7,8 +7,8 @@
 
 @theme {
 
-    --font-header: "var(--font-bodoni)";
-  --font-body: "var(--font-jakarta)";
+  --font-header: var(--font-bodoni);
+  --font-body: var(--font-jakarta);
 
    --font-sans: var(--font-jakarta);
   --font-mono: var(--font-bodoni);
@@ -19,8 +19,14 @@
   --color-shop-main: #2D2D2D;  
 --color-darkColor: #141414;
 --color-lightColor: #707070;
---color-shop-banner-blue-dark: #10497E;
---color-shop-banner-blue-light:#1769b5;
+--color-shop-banner-light: #F9EBE0;
+--color-shop-banner-green:#E7F9A9
+;
+--color-grey-500: #6b7280;
+--color-grey-600: #4b5563;
+--color-grey-700: #374151;
+--color-grey-800: #1f2937;
+--color-grey-900: #111827;
 
   --color-shop-light-bg: #FDF9F0;  
   --color-shop-text-main: #2D2D2D; 
@@ -147,7 +153,12 @@
     @apply bg-background text-foreground;
     }
   html {
-    @apply font-sans;
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      }
+    h1, h2, h3, h4, h5, h6, .heading {
+      font-family: var(--font-header);
     }
     .hoverEffect{
      @apply transition-all duration-300 ease-in-out;

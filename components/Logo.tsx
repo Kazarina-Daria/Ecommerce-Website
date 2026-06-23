@@ -3,10 +3,10 @@ import Link from "next/link"
 
 const Logo = ({ className, spanDesign }: { className?: string, spanDesign?:string }) => {
   return (
-    <Link href={"/"}>
+    <Link href={"/"} className="inline-flex">
       <h2
         className={cn(
-          "hoverEffect group font-sans text-2xl font-black tracking-normal text-shop-dark uppercase hover:text-shop-primary",
+          "hoverEffect group font-mono text-2xl font-black tracking-normal text-shop-dark uppercase hover:text-shop-primary",
           className
         )}
       >
